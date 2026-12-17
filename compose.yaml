@@ -1,0 +1,23 @@
+name: template
+
+services:
+  backend:
+    build:
+      context: ./backend
+      target: dev
+    init: true
+    environment:
+      APP__DEBUG: "true"
+      APP__HOST: "0.0.0.0"
+      APP__PORT: "8000"
+      APP__RELOAD: "true"
+      APP__USE_COLORS: "true"
+      CORS__ORIGINS: "http://localhost:${LOCAL_DEV_FRONTEND_PORT:-5173}"
+    ports:
+      - "127.0.0.1:${LOCAL_DEV_BACKEND_PORT:-8000}:8000"
+    volumes:
+      - ./backend:/app
+      - backend-venv:/opt/venv
+
+volumes:
+  backend-venv:

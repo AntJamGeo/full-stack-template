@@ -9,7 +9,7 @@ from backend.setup.routers import add_routers
 def create_app(settings: Settings | None = None) -> FastAPI:
     """Create and configure the FastAPI application."""
     settings = settings or get_settings()
-    app = FastAPI(title=settings.app.name, debug=settings.app.debug)
+    app = FastAPI(title="App API", debug=settings.app.debug)
     add_cors_middleware(app, settings)
     add_routers(app)
 
@@ -24,6 +24,7 @@ def main() -> None:
         host=settings.app.host,
         port=settings.app.port,
         reload=settings.app.reload,
+        use_colors=settings.app.use_colors,
     )
 
 

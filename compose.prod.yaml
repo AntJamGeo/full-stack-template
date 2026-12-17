@@ -1,0 +1,17 @@
+name: template-prod
+
+services:
+  backend:
+    build:
+      context: ./backend
+      target: prod
+    init: true
+    environment:
+      APP__HOST: "0.0.0.0"
+      APP__PORT: "8000"
+      APP__DEBUG: "false"
+      APP__RELOAD: "false"
+      APP__USE_COLORS: "false"
+      CORS__ORIGINS: "http://localhost:${LOCAL_PROD_FRONTEND_PORT:-5174}"
+    ports:
+      - "127.0.0.1:${LOCAL_PROD_BACKEND_PORT:-8001}:8000"

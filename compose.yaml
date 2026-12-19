@@ -19,5 +19,22 @@ services:
       - ./backend:/app
       - backend-venv:/opt/venv
 
+  frontend:
+    build:
+      context: ./frontend
+      target: dev
+    init: true
+    environment:
+      APP__HOST: "0.0.0.0"
+      APP__PORT: "5173"
+      APP__API_URL: "http://backend:8000"
+      VITE_API_BASE_URL: "http://localhost:${LOCAL_DEV_BACKEND_PORT:-8000}"
+    ports:
+      - "127.0.0.1:${LOCAL_DEV_FRONTEND_PORT:-5173}:5173"
+    volumes:
+      - ./frontend:/app
+      - frontend-node-modules:/app/node_modules
+
 volumes:
   backend-venv:
+  frontend-node-modules:

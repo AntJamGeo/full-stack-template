@@ -15,3 +15,12 @@ services:
       CORS__ORIGINS: "http://localhost:${LOCAL_PROD_FRONTEND_PORT:-5174}"
     ports:
       - "127.0.0.1:${LOCAL_PROD_BACKEND_PORT:-8001}:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      target: prod
+      args:
+        VITE_API_BASE_URL: "http://localhost:${LOCAL_PROD_BACKEND_PORT:-8001}"
+    ports:
+      - "127.0.0.1:${LOCAL_PROD_FRONTEND_PORT:-5174}:80"
